@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The File Was Fine. The Screen Was Lying. &middot; John Reese</title>
+<meta name="description" content="A rule I don’t bend: never diagnose a layout problem from what’s on the screen. Measure it.">
+<link rel="canonical" href="https://johnreese.com/notes/10-screen-was-lying.html">
+<meta name="theme-color" content="#173A30">
+<meta property="og:title" content="The File Was Fine. The Screen Was Lying. &middot; John Reese">
+<meta property="og:description" content="A rule I don’t bend: never diagnose a layout problem from what’s on the screen. Measure it.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://johnreese.com/notes/10-screen-was-lying.html">
+<meta property="og:image" content="https://johnreese.com/img/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="John Reese">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/Newsreader-normal-300-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/site.css">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "John P. Reese", "url": "https://johnreese.com/", "sameAs": ["https://en.wikipedia.org/wiki/John_P._Reese", "https://www.amazon.com/John-Reese/e/B001JSHGP4", "https://www.forbes.com/sites/investor/people/jreese/", "https://www.theglobeandmail.com/authors/john-reese/"], "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Massachusetts Institute of Technology"}, {"@type": "CollegeOrUniversity", "name": "Harvard Business School"}], "image": "https://johnreese.com/img/portrait-1000.jpg"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "The File Was Fine. The Screen Was Lying.", "description": "A rule I don’t bend: never diagnose a layout problem from what’s on the screen. Measure it.", "author": {"@type": "Person", "name": "John P. Reese", "url": "https://johnreese.com/"}}</script>
+</head>
+<body class="note"><div class="progress" aria-hidden="true"><span></span></div>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="wrap masthead masthead--rule">
+  <a class="brand" href="../index.html" aria-label="John Reese, home"><span class="brand__name">John Reese</span><span class="brand__tag">The Reese Group</span></a>
+  <nav class="nav" aria-label="Main"><ul><li><a href="../work.html">Work</a></li><li><a href="../notes/index.html" aria-current="page">Notes</a></li><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li></ul></nav>
+</header>
+<main id="main" tabindex="-1">
+
+<article class="article">
+  <header class="article__head wrap--narrow">
+    <div class="article__crumbs"><a href="index.html">Field notes</a><span>How I know it&rsquo;s actually right</span></div>
+    <h1 class="article__title">The File Was Fine. The Screen Was Lying.</h1>
+    <p class="article__dek">A rule I don’t bend: never diagnose a layout problem from what’s on the screen. Measure it.</p>
+    <p class="article__meta label"><span>Field note 10</span><span>2 min read</span><span>By John Reese</span></p>
+  </header>
+  <div class="prose wrap--narrow">
+<p class="dropcap">It was late, deep into producing an issue of a newsletter that goes out on a real schedule, when a section of the draft suddenly looked wrong on screen. Text overlapping a heading. Spacing that looked like it had collapsed.</p>
+<p>At eleven at night, that makes you assume the worst. Something in the generation step just broke a file that was fine an hour ago.</p>
+<p>The instinct is to start fixing whatever you’re looking at. I didn’t, because I have a standing rule for exactly this moment, earned the hard way: never diagnose a layout problem from what’s on the screen. Measure it.</p>
+<p>So instead of touching anything, I pulled the real numbers out of the file itself. Margins, paragraph spacing, line height. Actual values, not an impression of how they looked. Then I compared them against a reference file from an issue everyone had already signed off on as correct.</p>
+<p>They matched. Not close enough. Identical, to the decimal.</p>
+<p>Whatever was wrong, it wasn’t in the file.</p>
+<p>Which meant the real problem was somewhere else, and it took longer to find than a genuine layout bug would have, because I was hunting for something the file couldn’t show me. The answer was almost anticlimactic. The application I was previewing the document in had a display-mode setting, quietly switched away from its usual default. The file had never changed. The window I was looking at it through had.</p>
+<aside class="pullquote" aria-hidden="true"><p>Never diagnose a layout problem from what’s on the screen. Measure it.</p></aside>
+<p>That’s the whole case for the rule.</p>
+<p>“It looks broken” isn’t a fact about a file. It’s a fact about an entire rendering chain — the viewer, its version, its settings, the fonts installed on that particular machine that night. Any one link in that chain can lie to you while the thing you shipped stays completely fine.</p>
+<p>A description of a screenshot can’t tell those two failures apart. Mine can’t, and an AI’s description can’t either, which is worse, because it arrives in a far more confident register. A real measurement, checked against a real reference, always can.</p>
+<p>There’s a general version of this I use well beyond page layout. There are claims you can verify and claims you can only describe. “It looks right” is the second kind. Persuasive, often correct, and ultimately a report on the screen rather than on the file underneath it.</p>
+<p>Measuring is slower than looking. It’s also the only version of “correct” that’s a claim about the thing you actually shipped, instead of about the screen it happened to be sitting on that night.</p>
+<p>And it doesn’t just catch real problems faster. It’s the only thing that reliably tells you when there isn’t one.</p>
+
+  </div>
+  <footer class="article__end wrap--narrow">
+    <p class="signoff">Filed under How I know it&rsquo;s actually right &middot; Field note 10 of 14</p>
+    <nav class="pager" aria-label="More notes"><a href="09-leak-i-reported.html"><span class="label">Previous note</span><span class="pager__title">The Leak I Reported on Myself</span></a><a href="11-three-places.html"><span class="label">Next note</span><span class="pager__title">Three Places Good Thinking Goes to Disappear</span></a></nav>
+    <p style="margin-top:28px"><a class="link-arrow" href="index.html"><span>All field notes</span></a></p>
+  </footer>
+</article>
+</main>
+<footer class="site-footer on-dark">
+  <div class="wrap">
+    <div class="footer__top">
+      <div>
+        <p class="footer__name">John Reese</p>
+        <p class="footer__not">What this site is not: a storefront or a sign-up page. Nothing is for sale here, and there is no newsletter, no tracking and no form.</p>
+        <!-- Elsewhere line hidden: CLAUDE_PROFILE_URL, LINKEDIN_URL and GITHUB_URL are empty in content/site.config.json -->
+      </div>
+      <nav class="footer__nav" aria-label="Footer"><ul><li><a href="../index.html">Home</a></li><li><a href="../work.html">Work</a></li><li><a href="../notes/index.html">Notes</a></li><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../colophon.html">Colophon</a></li></ul></nav>
+    </div>
+    <div class="footer__legal">
+      <div>
+        <p class="footer__disclaimer">Nothing on this site is investment advice or an offer of any kind.</p>
+        <p><a href="mailto:jreese@validea.com">jreese@validea.com</a></p>
+        <p><a href="../colophon.html">Colophon</a>: the photographs here were made with AI image tools, as atmosphere. The portrait, books, patents and documents are real.</p>
+      </div>
+      <div>
+        <p>John P. Reese: founder of Validea, author, inventor. Not the actor, the baseball trainer or the internet marketer of the same name.</p>
+        <p>&copy; 2026 John P. Reese</p>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

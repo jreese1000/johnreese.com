@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Bug That Never Threw an Error &middot; John Reese</title>
+<meta name="description" content="A job that fails loudly is easy. The one that just stops is the one that costs you.">
+<link rel="canonical" href="https://johnreese.com/notes/04-never-threw-an-error.html">
+<meta name="theme-color" content="#173A30">
+<meta property="og:title" content="The Bug That Never Threw an Error &middot; John Reese">
+<meta property="og:description" content="A job that fails loudly is easy. The one that just stops is the one that costs you.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://johnreese.com/notes/04-never-threw-an-error.html">
+<meta property="og:image" content="https://johnreese.com/img/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="John Reese">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/Newsreader-normal-300-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/site.css">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "John P. Reese", "url": "https://johnreese.com/", "sameAs": ["https://en.wikipedia.org/wiki/John_P._Reese", "https://www.amazon.com/John-Reese/e/B001JSHGP4", "https://www.forbes.com/sites/investor/people/jreese/", "https://www.theglobeandmail.com/authors/john-reese/"], "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Massachusetts Institute of Technology"}, {"@type": "CollegeOrUniversity", "name": "Harvard Business School"}], "image": "https://johnreese.com/img/portrait-1000.jpg"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "The Bug That Never Threw an Error", "description": "A job that fails loudly is easy. The one that just stops is the one that costs you.", "author": {"@type": "Person", "name": "John P. Reese", "url": "https://johnreese.com/"}}</script>
+</head>
+<body class="note"><div class="progress" aria-hidden="true"><span></span></div>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="wrap masthead masthead--rule">
+  <a class="brand" href="../index.html" aria-label="John Reese, home"><span class="brand__name">John Reese</span><span class="brand__tag">The Reese Group</span></a>
+  <nav class="nav" aria-label="Main"><ul><li><a href="../work.html">Work</a></li><li><a href="../notes/index.html" aria-current="page">Notes</a></li><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li></ul></nav>
+</header>
+<main id="main" tabindex="-1">
+
+<article class="article">
+  <header class="article__head wrap--narrow">
+    <div class="article__crumbs"><a href="index.html">Field notes</a><span>Building AI that runs unattended</span></div>
+    <h1 class="article__title">The Bug That Never Threw an Error</h1>
+    <p class="article__dek">A job that fails loudly is easy. The one that just stops is the one that costs you.</p>
+    <p class="article__meta label"><span>Field note 04</span><span>3 min read</span><span>By John Reese</span></p>
+  </header>
+  <div class="prose wrap--narrow">
+<p class="dropcap">Years ago, a background job on a personal data project of mine stopped working. Not loudly. Nothing crashed, nothing errored, nothing tripped an alert I was watching. It just stopped, and it stayed stopped for a long time before anyone noticed, including me.</p>
+<p>The part that stuck with me isn’t the failure. It’s why nobody caught it sooner.</p>
+<p>The only check I’d built for “is this working” was “did today’s report show up.” That sounds reasonable right up until the thing that generates the report is what’s broken. At that point the check can’t catch it, by construction. Seeing today’s output only confirms the happy path ran. It says nothing about whether the failure path didn’t.</p>
+<p>A better error handler wouldn’t have caught it either. The question was wrong, not the handler. So instead of asking whether anything had gone wrong, I started asking whether the thing I expected to happen had actually happened — on schedule, verified, independent of whatever the system believed about its own health.</p>
+<p class="rule-line">Alert on the absence of a success signal, not just the presence of an error.</p>
+<p>Those sound similar. They aren’t. An error alert needs the system to notice its own failure and report it. An absence alert doesn’t trust the system to report anything. It asks, from outside, whether the thing that was supposed to happen has happened.</p>
+<p>That rule runs through everything I build now, in three places.</p>
+<p><strong>Backups get restored and checked, not logged and trusted.</strong> That one earned itself. An upload once reported complete success, and only a restore check afterward caught that seven files weren’t what the backup claimed. Some were missing outright. Others were silently different from what had been hashed. If I’d trusted the success message, I wouldn’t have found out until the day I needed one of them.</p>
+<p><strong>Monitors get monitored.</strong> A health check that can die quietly is just a second thing that fails quietly. So it timestamps its own last run, specifically so that its silence is visible too.</p>
+<p><strong>Every project carries its own resumable state</strong>, so a crash, a dead session, or a reboot mid-task costs nothing. The next session reads the file and continues instead of re-deriving what was already worked out.</p>
+<p>That third one turned out to be a bigger idea than it looked like when I built it.</p>
+<p>Most AI setups treat the conversation as the memory. You explain the context, the tool holds it for the length of the chat, and when that chat ends, or fills up, or gets abandoned for a fresh one, somebody explains it all over again. On a project that runs for months, that isn’t a small inefficiency. It’s the difference between work that compounds and work that resets every few weeks.</p>
+<p>So on the projects I run, nothing important lives in a chat window. The decisions live in the project’s own files. What got tried. What got rejected, and why. Which conventions are now standing rules rather than one-time fixes. A session with no history of the project reads those files and picks up where the work stood.</p>
+<p>I’ve tested that on purpose — opened a brand-new session with zero history and handed it a live project cold. Nobody downstream could tell which session had done the work.</p>
+<p>That’s the version of crash-proof I actually care about. Not recovering gracefully from a failure. Refusing to create a single point of failure in the first place.</p>
+<p>None of this is glamorous. Hashing files, watching for silence, writing decisions down instead of leaving them in a conversation. What’s rare isn’t any one of them. It’s doing all three on a system most people would already call good enough without them.</p>
+<p>It’s also the actual difference between a demo and something you can leave alone. A demo has to work once, in front of you, while you’re watching. Production has to keep working when nobody is. That is a different engineering problem than “does it give good answers,” and most organizations find out which one they solved about a quarter late.</p>
+
+  </div>
+  <footer class="article__end wrap--narrow">
+    <p class="signoff">Filed under Building AI that runs unattended &middot; Field note 04 of 14</p>
+    <nav class="pager" aria-label="More notes"><a href="03-org-chart.html"><span class="label">Previous note</span><span class="pager__title">My Chief of Staff Isn’t a Chatbot. It’s an Org Chart.</span></a><a href="05-build-it-once.html"><span class="label">Next note</span><span class="pager__title">Anyone Can Build It Once</span></a></nav>
+    <p style="margin-top:28px"><a class="link-arrow" href="index.html"><span>All field notes</span></a></p>
+  </footer>
+</article>
+</main>
+<footer class="site-footer on-dark">
+  <div class="wrap">
+    <div class="footer__top">
+      <div>
+        <p class="footer__name">John Reese</p>
+        <p class="footer__not">What this site is not: a storefront or a sign-up page. Nothing is for sale here, and there is no newsletter, no tracking and no form.</p>
+        <!-- Elsewhere line hidden: CLAUDE_PROFILE_URL, LINKEDIN_URL and GITHUB_URL are empty in content/site.config.json -->
+      </div>
+      <nav class="footer__nav" aria-label="Footer"><ul><li><a href="../index.html">Home</a></li><li><a href="../work.html">Work</a></li><li><a href="../notes/index.html">Notes</a></li><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../colophon.html">Colophon</a></li></ul></nav>
+    </div>
+    <div class="footer__legal">
+      <div>
+        <p class="footer__disclaimer">Nothing on this site is investment advice or an offer of any kind.</p>
+        <p><a href="mailto:jreese@validea.com">jreese@validea.com</a></p>
+        <p><a href="../colophon.html">Colophon</a>: the photographs here were made with AI image tools, as atmosphere. The portrait, books, patents and documents are real.</p>
+      </div>
+      <div>
+        <p>John P. Reese: founder of Validea, author, inventor. Not the actor, the baseball trainer or the internet marketer of the same name.</p>
+        <p>&copy; 2026 John P. Reese</p>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

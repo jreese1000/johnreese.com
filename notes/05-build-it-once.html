@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anyone Can Build It Once &middot; John Reese</title>
+<meta name="description" content="Six years of keeping one daily research pipeline honest, and why the second half is the hard part.">
+<link rel="canonical" href="https://johnreese.com/notes/05-build-it-once.html">
+<meta name="theme-color" content="#173A30">
+<meta property="og:title" content="Anyone Can Build It Once &middot; John Reese">
+<meta property="og:description" content="Six years of keeping one daily research pipeline honest, and why the second half is the hard part.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://johnreese.com/notes/05-build-it-once.html">
+<meta property="og:image" content="https://johnreese.com/img/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="John Reese">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/Newsreader-normal-300-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/site.css">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "John P. Reese", "url": "https://johnreese.com/", "sameAs": ["https://en.wikipedia.org/wiki/John_P._Reese", "https://www.amazon.com/John-Reese/e/B001JSHGP4", "https://www.forbes.com/sites/investor/people/jreese/", "https://www.theglobeandmail.com/authors/john-reese/"], "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Massachusetts Institute of Technology"}, {"@type": "CollegeOrUniversity", "name": "Harvard Business School"}], "image": "https://johnreese.com/img/portrait-1000.jpg"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Anyone Can Build It Once", "description": "Six years of keeping one daily research pipeline honest, and why the second half is the hard part.", "author": {"@type": "Person", "name": "John P. Reese", "url": "https://johnreese.com/"}}</script>
+</head>
+<body class="note"><div class="progress" aria-hidden="true"><span></span></div>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="wrap masthead masthead--rule">
+  <a class="brand" href="../index.html" aria-label="John Reese, home"><span class="brand__name">John Reese</span><span class="brand__tag">The Reese Group</span></a>
+  <nav class="nav" aria-label="Main"><ul><li><a href="../work.html">Work</a></li><li><a href="../notes/index.html" aria-current="page">Notes</a></li><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li></ul></nav>
+</header>
+<main id="main" tabindex="-1">
+
+<article class="article">
+  <header class="article__head wrap--narrow">
+    <div class="article__crumbs"><a href="index.html">Field notes</a><span>Building AI that runs unattended</span></div>
+    <h1 class="article__title">Anyone Can Build It Once</h1>
+    <p class="article__dek">Six years of keeping one daily research pipeline honest, and why the second half is the hard part.</p>
+    <p class="article__meta label"><span>Field note 05</span><span>3 min read</span><span>By John Reese</span></p>
+  </header>
+  <div class="prose wrap--narrow">
+<p class="dropcap">Building something is the easy part.</p>
+<p>I say that as someone who has spent six years keeping one very specific thing alive. It’s a daily pipeline. It pulls research data on closed-end funds, including municipal-bond CEFs, and on business development companies. It turns that into one structured report I use to make my own investment decisions.</p>
+<p>I read it most mornings before almost anything else. I built it because I was tired of opening five tabs to reconstruct a picture that should have existed in one.</p>
+<p>The pipeline isn’t the interesting part. What’s interesting is what it took to keep it working.</p>
+<p>Financial data sources, as a category, are not built to be queried automatically and consistently, day after day, for years. They change without warning. Something that returns clean numbers in one season can return nothing by the next, with no note explaining why.</p>
+<p>None of that is exotic. It’s the ordinary friction of depending on sources that were never designed for this kind of use. The real work is noticing when something breaks quietly, understanding why, and fixing it before a bad number reaches a decision.</p>
+<p>That last part is the whole game. The system doesn’t fail loudly when a source shifts underneath it. It starts returning numbers that are subtly wrong, which is worse than returning nothing at all. A blank cell announces itself. A plausible wrong number doesn’t.</p>
+<p>I’ve directed a small, rotating team of contract developers over those six years rather than hiring once and walking away. Most of what they’ve done isn’t what people picture when they hear “automation.” It isn’t writing something and leaving. It’s the maintenance.</p>
+<p>That’s a different skill than writing the original script. A one-off tool is a weekend project. A tool that still tells the truth, unattended, six years later, is closer to running a small piece of infrastructure. Most people who build something like this never find out how much harder the second half is, because they never get past the first version.</p>
+<aside class="pullquote" aria-hidden="true"><p>A blank cell announces itself. A plausible wrong number doesn’t.</p></aside>
+<p>I don’t sell this. It isn’t a product and it isn’t for anyone but me. It exists because I wanted better information than what most people bother to assemble before putting money into this corner of the market — where the gap between a headline yield and the number that actually matters is often exactly where the signal is.</p>
+<p>The reason I mention it at all is what it says about how I work. I’m more interested in what keeps working than in what impresses on day one. Most of what gets called automated is really a demo: useful for about as long as it takes to show someone.</p>
+<p>The harder question is whether it’s still accurate a year in, five years in, with nobody watching except the person who built it.</p>
+<p>Six years on, the report still shows up every morning, and I still trust the numbers in it enough to act on them. That’s the only claim I’d make for it.</p>
+
+  </div>
+  <footer class="article__end wrap--narrow">
+    <p class="signoff">Filed under Building AI that runs unattended &middot; Field note 05 of 14</p>
+    <nav class="pager" aria-label="More notes"><a href="04-never-threw-an-error.html"><span class="label">Previous note</span><span class="pager__title">The Bug That Never Threw an Error</span></a><a href="06-house-style.html"><span class="label">Next note</span><span class="pager__title">You Can’t Prompt Your Way Into a House Style</span></a></nav>
+    <p style="margin-top:28px"><a class="link-arrow" href="index.html"><span>All field notes</span></a></p>
+  </footer>
+</article>
+</main>
+<footer class="site-footer on-dark">
+  <div class="wrap">
+    <div class="footer__top">
+      <div>
+        <p class="footer__name">John Reese</p>
+        <p class="footer__not">What this site is not: a storefront or a sign-up page. Nothing is for sale here, and there is no newsletter, no tracking and no form.</p>
+        <!-- Elsewhere line hidden: CLAUDE_PROFILE_URL, LINKEDIN_URL and GITHUB_URL are empty in content/site.config.json -->
+      </div>
+      <nav class="footer__nav" aria-label="Footer"><ul><li><a href="../index.html">Home</a></li><li><a href="../work.html">Work</a></li><li><a href="../notes/index.html">Notes</a></li><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../colophon.html">Colophon</a></li></ul></nav>
+    </div>
+    <div class="footer__legal">
+      <div>
+        <p class="footer__disclaimer">Nothing on this site is investment advice or an offer of any kind.</p>
+        <p><a href="mailto:jreese@validea.com">jreese@validea.com</a></p>
+        <p><a href="../colophon.html">Colophon</a>: the photographs here were made with AI image tools, as atmosphere. The portrait, books, patents and documents are real.</p>
+      </div>
+      <div>
+        <p>John P. Reese: founder of Validea, author, inventor. Not the actor, the baseball trainer or the internet marketer of the same name.</p>
+        <p>&copy; 2026 John P. Reese</p>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

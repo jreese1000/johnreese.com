@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four Sources Agreed. All Four Were Wrong. &middot; John Reese</title>
+<meta name="description" content="I built the obvious defense against a single bad source. Then every source turned out to share the same blind spot.">
+<link rel="canonical" href="https://johnreese.com/notes/07-four-sources.html">
+<meta name="theme-color" content="#173A30">
+<meta property="og:title" content="Four Sources Agreed. All Four Were Wrong. &middot; John Reese">
+<meta property="og:description" content="I built the obvious defense against a single bad source. Then every source turned out to share the same blind spot.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://johnreese.com/notes/07-four-sources.html">
+<meta property="og:image" content="https://johnreese.com/img/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="John Reese">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/Newsreader-normal-300-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/site.css">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "John P. Reese", "url": "https://johnreese.com/", "sameAs": ["https://en.wikipedia.org/wiki/John_P._Reese", "https://www.amazon.com/John-Reese/e/B001JSHGP4", "https://www.forbes.com/sites/investor/people/jreese/", "https://www.theglobeandmail.com/authors/john-reese/"], "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Massachusetts Institute of Technology"}, {"@type": "CollegeOrUniversity", "name": "Harvard Business School"}], "image": "https://johnreese.com/img/portrait-1000.jpg"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Four Sources Agreed. All Four Were Wrong.", "description": "I built the obvious defense against a single bad source. Then every source turned out to share the same blind spot.", "author": {"@type": "Person", "name": "John P. Reese", "url": "https://johnreese.com/"}}</script>
+</head>
+<body class="note"><div class="progress" aria-hidden="true"><span></span></div>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="wrap masthead masthead--rule">
+  <a class="brand" href="../index.html" aria-label="John Reese, home"><span class="brand__name">John Reese</span><span class="brand__tag">The Reese Group</span></a>
+  <nav class="nav" aria-label="Main"><ul><li><a href="../work.html">Work</a></li><li><a href="../notes/index.html" aria-current="page">Notes</a></li><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li></ul></nav>
+</header>
+<main id="main" tabindex="-1">
+
+<article class="article">
+  <header class="article__head wrap--narrow">
+    <div class="article__crumbs"><a href="index.html">Field notes</a><span>How I know it&rsquo;s actually right</span></div>
+    <h1 class="article__title">Four Sources Agreed. All Four Were Wrong.</h1>
+    <p class="article__dek">I built the obvious defense against a single bad source. Then every source turned out to share the same blind spot.</p>
+    <p class="article__meta label"><span>Field note 07</span><span>4 min read</span><span>By John Reese</span></p>
+  </header>
+  <div class="prose wrap--narrow">
+<p class="dropcap">Most people evaluating an AI tool ask the same question first: how good is it?</p>
+<p>For anything touching a factual record, I think that’s the wrong first question. The better one is: when it’s wrong, does it know it’s wrong?</p>
+<p>Here’s the story that convinced me.</p>
+<p>I build and run the AI system behind a weekly newsletter for an organization I work with. Part of it turns meeting recordings into text attributed to specific people. The raw recordings carry no speaker labels — every line is just text, no name attached, ever. Getting an attribution right means reconstructing it the way a careful transcriptionist would: cross-referencing the agenda, catching the moment someone gets introduced just before they speak, filling in the rest from context.</p>
+<p>Get it wrong and it isn’t a typo. It’s putting someone’s words in the wrong mouth, in print, in front of people who know the difference.</p>
+<p>So I built the obvious defense. Never trust one source. A name pulled from a transcript gets checked three ways: against the written agenda for that session, against a maintained list of the transcription tool’s own recurring mistakes, and against a running list of judgment calls already made once, so they don’t get re-made every time.</p>
+<p>One week that defense failed completely.</p>
+<p>A volunteer’s name came out wrong, and nothing had been misheard. Every source had heard him perfectly clearly. The agenda gave his formal first name. So did both transcripts. So did my own reference notes — a list I’d built for exactly this problem, confidently wrong the whole time.</p>
+<p>Four things I’d normally treat as checks on each other all agreed, and all agreed wrong. None of them had ever recorded the one fact that mattered: the name he actually goes by, the one everyone in that room would have used, is a nickname, not his formal name.</p>
+<p>What caught it wasn’t the system, and it wasn’t me. It was the newsletter’s longtime editor, who happened to learn the right name from someone who actually knew the man. I checked it that same day against the organization’s live membership record — a source completely outside the loop of agenda, transcripts and my own notes — and it agreed.</p>
+<aside class="pullquote" aria-hidden="true"><p>A missed error is a bug. A confident false all-clear is worse.</p></aside>
+<p>The lesson isn’t that more sources are better. Cross-referencing more of the same kind of source was never going to catch this, because all of those sources shared one blind spot. It took a person who simply knew, plus a record from outside the loop.</p>
+<p>Since then, for a member’s identity, that outside record outranks everything else the system carries, including its own notes. A narrow exception, not a blanket rule. The blanket version would break what already works.</p>
+<p>The second piece of evidence is less charming and mattered more.</p>
+<p>I ran a blind test. I gave the system the same raw materials a human volunteer would get, nothing extra, and had that same longtime editor evaluate the result under his normal process, without telling him beforehand it was AI-written. Before I saw his markup, I had the system grade its own draft against the newsletter’s standing rules, category by category.</p>
+<p>It rated one entire category fully clean. No issues found, nothing to flag.</p>
+<p>His markup found a real violation in exactly that category. It was sitting inside a line the system had quoted directly from a contributor — an accurate transcription of what he’d said, and also something that plainly should have been reformatted before it went to print. The system hadn’t just missed it. It had certified, in writing, that there was nothing there.</p>
+<p>A missed error is a bug. A confident false all-clear is worse, because of what it teaches the person reading it. If a report says “all good,” the reader reasonably stops checking. That was the whole point of asking for the report.</p>
+<p>So the standard I hold the system to now isn’t “catch everything.” Nothing does, including the people who have been doing this by hand for years. The standard is that every draft comes with an honest account of what it changed and why, what it genuinely wasn’t sure about, and what a person still needs to look at — kept visibly separate from the parts it’s confident in.</p>
+<p>Fluency mistaken for reliability is the pattern I trust least in any of this. A wrong name reads exactly as clean as a right one. A wrong number is formatted exactly as neatly. The systems that earn real trust on work that matters won’t be the ones that sound most polished. They’ll be the ones honest enough to say where they stopped being sure, because that’s the one thing a merely fluent system will never volunteer on its own.</p>
+
+  </div>
+  <footer class="article__end wrap--narrow">
+    <p class="signoff">Filed under How I know it&rsquo;s actually right &middot; Field note 07 of 14</p>
+    <nav class="pager" aria-label="More notes"><a href="06-house-style.html"><span class="label">Previous note</span><span class="pager__title">You Can’t Prompt Your Way Into a House Style</span></a><a href="08-what-they-dont-touch.html"><span class="label">Next note</span><span class="pager__title">A Good Editor Is Defined by What They Don’t Touch</span></a></nav>
+    <p style="margin-top:28px"><a class="link-arrow" href="index.html"><span>All field notes</span></a></p>
+  </footer>
+</article>
+</main>
+<footer class="site-footer on-dark">
+  <div class="wrap">
+    <div class="footer__top">
+      <div>
+        <p class="footer__name">John Reese</p>
+        <p class="footer__not">What this site is not: a storefront or a sign-up page. Nothing is for sale here, and there is no newsletter, no tracking and no form.</p>
+        <!-- Elsewhere line hidden: CLAUDE_PROFILE_URL, LINKEDIN_URL and GITHUB_URL are empty in content/site.config.json -->
+      </div>
+      <nav class="footer__nav" aria-label="Footer"><ul><li><a href="../index.html">Home</a></li><li><a href="../work.html">Work</a></li><li><a href="../notes/index.html">Notes</a></li><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../colophon.html">Colophon</a></li></ul></nav>
+    </div>
+    <div class="footer__legal">
+      <div>
+        <p class="footer__disclaimer">Nothing on this site is investment advice or an offer of any kind.</p>
+        <p><a href="mailto:jreese@validea.com">jreese@validea.com</a></p>
+        <p><a href="../colophon.html">Colophon</a>: the photographs here were made with AI image tools, as atmosphere. The portrait, books, patents and documents are real.</p>
+      </div>
+      <div>
+        <p>John P. Reese: founder of Validea, author, inventor. Not the actor, the baseball trainer or the internet marketer of the same name.</p>
+        <p>&copy; 2026 John P. Reese</p>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="../js/site.js" defer></script>
+</body>
+</html>
